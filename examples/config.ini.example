@@ -1,0 +1,42 @@
+# 由 nedfon-ha 向导生成（v1.0.0）  时间：2026-12-27 18:55:25
+# 手动修改本文件后：sudo systemctl restart nedfon-bridge
+
+[device]
+# 设备局域网 IP（建议在路由器/光猫里把设备 MAC 固定为这个 IP）
+host = 192.168.1.50
+port = 12416
+
+[mqtt]
+host = 127.0.0.1
+port = 8083
+# tcp（1883/8883 等）或 websockets（8083/8084/9001 等）
+transport = websockets
+ws_path = /mqtt
+username = 
+password = 
+topic = nedfon
+
+[bridge]
+heartbeat_sec = 4
+poll_interval_sec = 30
+# 是否开放 RAW 调试入口（{"raw":"0x95","flags":"0x0010"}）。默认 false；仅调试时临时开
+raw_debug = false
+
+[mapping]
+# off1 位图：bit0=开关、bit4=高速、bit5=自动（用向导手机 App 核对后自动填写）
+power_bit = 0
+high_bit = 4
+auto_bit = 5
+# 写开关 / 写档位时用的机智云 attr_flags（数据点位图）
+power_flag = 0x0001
+mode_flag = 0x0010
+
+[ha]
+# true = 自动发布 MQTT Discovery（HA 添加 MQTT 集成后自动出现实体，无需改 YAML）
+discovery = true
+discovery_prefix = homeassistant
+node_id = nedfon_qfa
+name = 绿岛风新风
+manufacturer = 绿岛风
+model = QFA-D250P-Y
+area = 阳台

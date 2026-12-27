@@ -1,0 +1,165 @@
+# ===== 绿岛风新风（由 nedfon-ha 向导生成，prefix=nedfon）=====
+# 用法：把下面内容合并到 configuration.yaml 的 mqtt: 段；
+#       若 configuration.yaml 里已经有 mqtt:，只复制 switch/select/sensor 三块并
+#       按现有缩进对齐（注意 YAML 严格用空格缩进）。
+mqtt:
+  switch:
+    - name: "新风 开关"
+      unique_id: nedfon_power
+      icon: mdi:air-filter
+      state_topic: "nedfon/power/state"
+      command_topic: "nedfon/command"
+      payload_on: '{"power":"on"}'
+      payload_off: '{"power":"off"}'
+      state_on: "ON"
+      state_off: "OFF"
+      availability_topic: "nedfon/availability"
+      payload_available: "online"
+      payload_not_available: "offline"
+      device:
+        identifiers:
+          - nedfon_qfa
+        name: 绿岛风新风
+        manufacturer: 绿岛风
+        model: QFA-D250P-Y
+        suggested_area: 阳台
+  select:
+    - name: "新风 运行模式"
+      unique_id: nedfon_mode
+      icon: mdi:fan
+      state_topic: "nedfon/mode/state"
+      command_topic: "nedfon/command"
+      options: ["low", "high", "auto"]
+      command_template: '{"mode":"{{ value }}"}'
+      availability_topic: "nedfon/availability"
+      payload_available: "online"
+      payload_not_available: "offline"
+      device:
+        identifiers:
+          - nedfon_qfa
+        name: 绿岛风新风
+        manufacturer: 绿岛风
+        model: QFA-D250P-Y
+        suggested_area: 阳台
+  sensor:
+    - name: "新风 运行状态"
+      unique_id: nedfon_desc
+      icon: mdi:message-text
+      state_topic: "nedfon/state"
+      value_template: "{{ value_json.desc }}"
+      availability_topic: "nedfon/availability"
+      payload_available: "online"
+      payload_not_available: "offline"
+      device:
+        identifiers:
+          - nedfon_qfa
+        name: 绿岛风新风
+        manufacturer: 绿岛风
+        model: QFA-D250P-Y
+        suggested_area: 阳台
+    - name: "新风 室内 PM2.5"
+      unique_id: nedfon_pm25_in
+      icon: mdi:blur
+      state_topic: "nedfon/state"
+      value_template: "{{ value_json.v20 }}"
+      unit_of_measurement: "µg/m³"
+      device_class: pm25
+      state_class: measurement
+      availability_topic: "nedfon/availability"
+      payload_available: "online"
+      payload_not_available: "offline"
+      device:
+        identifiers:
+          - nedfon_qfa
+        name: 绿岛风新风
+        manufacturer: 绿岛风
+        model: QFA-D250P-Y
+        suggested_area: 阳台
+    - name: "新风 室外 PM2.5"
+      unique_id: nedfon_pm25_out
+      icon: mdi:blur
+      state_topic: "nedfon/state"
+      value_template: "{{ value_json.v02 }}"
+      unit_of_measurement: "µg/m³"
+      device_class: pm25
+      state_class: measurement
+      availability_topic: "nedfon/availability"
+      payload_available: "online"
+      payload_not_available: "offline"
+      device:
+        identifiers:
+          - nedfon_qfa
+        name: 绿岛风新风
+        manufacturer: 绿岛风
+        model: QFA-D250P-Y
+        suggested_area: 阳台
+    - name: "新风 状态原文"
+      unique_id: nedfon_off1
+      state_topic: "nedfon/state"
+      value_template: "{{ value_json.off1 }}"
+      availability_topic: "nedfon/availability"
+      payload_available: "online"
+      payload_not_available: "offline"
+      device:
+        identifiers:
+          - nedfon_qfa
+        name: 绿岛风新风
+        manufacturer: 绿岛风
+        model: QFA-D250P-Y
+        suggested_area: 阳台
+    - name: "新风 原始数值 off03"
+      unique_id: nedfon_v03
+      state_topic: "nedfon/raw/v03"
+      value_template: "{{ value }}"
+      availability_topic: "nedfon/availability"
+      payload_available: "online"
+      payload_not_available: "offline"
+      device:
+        identifiers:
+          - nedfon_qfa
+        name: 绿岛风新风
+        manufacturer: 绿岛风
+        model: QFA-D250P-Y
+        suggested_area: 阳台
+    - name: "新风 原始数值 off06"
+      unique_id: nedfon_v06
+      state_topic: "nedfon/raw/v06"
+      value_template: "{{ value }}"
+      availability_topic: "nedfon/availability"
+      payload_available: "online"
+      payload_not_available: "offline"
+      device:
+        identifiers:
+          - nedfon_qfa
+        name: 绿岛风新风
+        manufacturer: 绿岛风
+        model: QFA-D250P-Y
+        suggested_area: 阳台
+    - name: "新风 设备分钟（off14）"
+      unique_id: nedfon_v14
+      state_topic: "nedfon/raw/v14"
+      value_template: "{{ value }}"
+      availability_topic: "nedfon/availability"
+      payload_available: "online"
+      payload_not_available: "offline"
+      device:
+        identifiers:
+          - nedfon_qfa
+        name: 绿岛风新风
+        manufacturer: 绿岛风
+        model: QFA-D250P-Y
+        suggested_area: 阳台
+    - name: "新风 原始数值 off18"
+      unique_id: nedfon_v18
+      state_topic: "nedfon/raw/v18"
+      value_template: "{{ value }}"
+      availability_topic: "nedfon/availability"
+      payload_available: "online"
+      payload_not_available: "offline"
+      device:
+        identifiers:
+          - nedfon_qfa
+        name: 绿岛风新风
+        manufacturer: 绿岛风
+        model: QFA-D250P-Y
+        suggested_area: 阳台

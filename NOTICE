@@ -1,0 +1,20 @@
+nedfon-ha
+Copyright (c) 2026 nedfon-ha contributors
+
+本项目的 Python 代码为独立编写，不包含、未复制任何厂商（绿岛风 / Nedfon、
+机智云 / Gizwits）的源代码、固件、SDK 或云服务接口实现。
+
+协议依据（均为厂商公开资料）：
+- 机智云 GAgent 官方文档 / 白皮书（GAgent 局域网通信、passcode 登录、
+  心跳与帧头等说明）
+  https://docs.gizwits.com/zh-cn/deviceDev/gagent_info.html
+  https://devdocs.gizwits.com/zh-cn/ProductDev/DevAccess/GAgentTutorial.html
+- 机智云官方开源的 GAgent 仓库（仅作协议背景参考，未复用其中代码）
+  https://github.com/gizwits/Gizwits-GAgent
+
+运行时依赖（不随本项目分发）：
+- paho-mqtt（Eclipse Public License 2.0 / Eclipse Distribution License 1.0）
+
+"Home Assistant" 是 Nabu Casa, Inc. 的商标；"绿岛风 / Nedfon"、
+"机智云 / Gizwits" 为其各自权利人的商标。本项目为非官方第三方工具，
+与上述厂商无关联、未获其背书。
